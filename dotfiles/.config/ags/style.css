@@ -1,0 +1,19 @@
+window { background-color: transparent; }
+.control-center-window {
+    background-color: rgba(30, 30, 46, 0.95);
+    border: 2px solid #89b4fa;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+}
+.volume scale contents { background-color: #313244; border-radius: 8px; min-height: 8px; }
+.volume scale highlight { background-color: #89b4fa; border-radius: 8px; }
+.battery { color: #a6e3a1; font-family: "JetBrainsMono Nerd Font", sans-serif; }
+.ai-sidebar { background-color: rgba(30, 30, 46, 0.98); border-left: 2px solid #cba6f7; }
+.ai-input {
+    background-color: #181825;
+    color: #cdd6f4;
+    border: 1px solid #585b70;
+    border-radius: 8px;
+    padding: 8px;
+}

@@ -1,0 +1,17 @@
+configuration {
+    modi: "drun,run";
+    show-icons: true;
+    font: "JetBrainsMono Nerd Font 12";
+}
+@theme "/dev/null"
+window {
+    width: 30%;
+    background-color: rgba(30, 30, 46, 0.9);
+    border: 2px;
+    border-color: #89b4fa;
+    border-radius: 10px;
+    padding: 10px;
+}
+entry { placeholder: "Search applications..."; text-color: #cdd6f4; }
+element { padding: 5px; text-color: #cdd6f4; }
+element selected { background-color: #89b4fa; text-color: #1e1e2e; border-radius: 5px; }

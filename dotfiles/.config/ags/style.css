@@ -17,3 +17,21 @@ window { background-color: transparent; }
     border-radius: 8px;
     padding: 8px;
 }
+.voice-status {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-weight: bold;
+}
+.voice-trigger-btn {
+    background-color: #313244;
+    color: #cdd6f4;
+    border: 1px solid #585b70;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    transition: all 0.2s ease-in-out;
+}
+.voice-trigger-btn:hover {
+    background-color: #cba6f7;
+    color: #11111b;
+    border-color: #cba6f7;
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Voice Assistant System Daemon
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.config/voice-assistant/venv/bin/python %h/.config/voice-assistant/voice_assistant.py --daemon
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

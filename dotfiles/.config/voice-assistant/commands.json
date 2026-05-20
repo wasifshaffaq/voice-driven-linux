@@ -1,0 +1,49 @@
+{
+  "commands": [
+    {
+      "pattern": "^(open|launch|start) terminal$",
+      "command": "hyprctl dispatch exec kitty",
+      "response": "Opening terminal"
+    },
+    {
+      "pattern": "^(close|kill) (window|active)$",
+      "command": "hyprctl dispatch killactive",
+      "response": "Closing window"
+    },
+    {
+      "pattern": "^(open|launch|show) menu$",
+      "command": "rofi -show drun",
+      "response": "Opening launcher"
+    },
+    {
+      "pattern": "^toggle (bar|waybar)$",
+      "command": "~/.config/waybar/scripts/toggle_waybar.sh",
+      "response": "Toggling bar"
+    },
+    {
+      "pattern": "^volume up|increase volume$",
+      "command": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+      "response": "Volume increased"
+    },
+    {
+      "pattern": "^volume down|decrease volume$",
+      "command": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+      "response": "Volume decreased"
+    },
+    {
+      "pattern": "^(mute|unmute) audio|toggle mute$",
+      "command": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "response": "Toggling mute"
+    },
+    {
+      "pattern": "^(run )?cleanup|system clean|maintenance$",
+      "command": "~/.config/voice-assistant/scripts/maintenance.sh",
+      "response": "Starting system maintenance"
+    },
+    {
+      "pattern": "^system update|update packages$",
+      "command": "kitty --hold -e paru -Syu",
+      "response": "Starting system update"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=Timer for Daily Linux System Maintenance
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target

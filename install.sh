@@ -6,7 +6,8 @@ echo "Starting deployment..."
 # 1. Update system and install base dependencies
 sudo pacman -Syu --noconfirm
 sudo pacman -S --noconfirm hyprland waybar rofi-wayland kitty stow git jq \
-    libnotify networkmanager brightnessctl wireplumber ttf-jetbrains-mono-nerd
+    libnotify networkmanager brightnessctl wireplumber ttf-jetbrains-mono-nerd \
+    portaudio python-pip python-virtualenv espeak-ng pacman-contrib alsa-utils
 
 # 2. Install an AUR Helper (paru) if not present
 if ! command -v paru &> /dev/null; then
@@ -34,8 +35,27 @@ sudo systemctl enable --now auto-cpufreq
 echo "Deploying configurations via GNU Stow..."
 cd dotfiles || exit
 stow -t ~/ .
+cd ..
 
 # 6. Make scripts executable
 chmod +x ~/.config/waybar/scripts/toggle_waybar.sh
+chmod +x ~/.config/voice-assistant/voice_assistant.py
+chmod +x ~/.config/voice-assistant/scripts/maintenance.sh
+
+# 7. Setup Python Virtual Environment for Voice Assistant
+echo "Configuring Python virtual environment for Voice Assistant..."
+VENV_DIR="$HOME/.config/voice-assistant/venv"
+python -m venv "$VENV_DIR"
+source "$VENV_DIR/bin/activate"
+pip install --upgrade pip
+pip install pyaudio SpeechRecognition pyttsx3 requests
+deactivate
+
+# 8. Setup and Enable Systemd User Services
+echo "Enabling Systemd user services..."
+systemctl --user daemon-reload
+systemctl --user enable voice-assistant.service
+systemctl --user enable --now system-maintenance.timer
 
 echo "Setup complete! Please reboot and select Hyprland from your display manager."
+
